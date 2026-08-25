@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #ffffff;
+  --input-background: #FAF7EF;
+  --inner-background: #fcfcfa;
+  --foreground: #1a1712;
+  --primary: #C9962C;
+  --secondary: #FBF3DF;
+  --light-grey: #e8e2d3;
+  --primary-deep: #AD7D1F;
+  --link-hover: #FBF3DF;
+  --plain-button: #e8e2d3;
+  --description: #6b6559;
+  --dark-grey: #f4f1ea;
+
+
+  --radius: 0.625rem;
+  --surface: var(--background);
+  --on-primary: #1a1712;
+  --on-surface: var(--foreground);
+  --on-surface-variant: var(--description);
+  --surface-container: var(--inner-background);
+  --surface-container-high: #f5f3ee;
+  --outline: #8a8272;
+  --outline-variant: var(--light-grey);
+  --primary-container: var(--primary-deep);
+  --primary-fixed: var(--secondary);
+  --error: #ba1a1a;
+  --tertiary: #8F6417;
+
+  --gold-50: #FBF3DF;
+  --gold-100: #F5E4B8;
+  --gold-200: #EAD08A;
+  --gold-300: #E6BE5E;
+  --gold-400: #D9A73C;
+  --gold-500: #C9962C;
+  --gold-600: #AD7D1F;
+  --gold-700: #8F6417;
+  --gold-800: #6E4C10;
+  --gold-900: #4A330A;
+  --gold-950: #2E1F06;
+}
+
+.dark {
+  --background: #0d0d0d;
+  --input-background: #1a1a1a;
+  --inner-background: #161616;
+  --foreground: #f5f0e6;
+  --primary: #D9A73C;
+  --secondary: #2A2312;
+  --light-grey: #2a2a2a;
+  --primary-deep: #AD7D1F;
+  --link-hover: #201a0c;
+  --plain-button: #3a3a3a;
+  --description: #cfc9ba;
+  --dark-grey: #1a1a1a;
+
+  --surface: var(--background);
+  --on-primary: #1a1712;
+  --on-surface: var(--foreground);
+  --on-surface-variant: var(--description);
+  --surface-container: var(--inner-background);
+  --surface-container-high: #232323;
+  --outline: #8a8272;
+  --outline-variant: var(--light-grey);
+  --primary-container: var(--primary-deep);
+  --primary-fixed: var(--secondary);
+  --error: #ff8a80;
+  --tertiary: #E6BE5E;
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-input-background: var(--input-background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-inner-background: var(--inner-background);
+  --color-light-grey: var(--light-grey);
+  --color-primary-deep: var(--primary-deep);
+  --color-link-hover: var(--link-hover);
+  --color-plain-button: var(--plain-button);
+  --color-description: var(--description);
+  --color-dark-grey: var(--dark-grey);
+  --radius: var(--radius);
+
+  --color-gold-50: var(--gold-50);
+  --color-gold-100: var(--gold-100);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
+  --color-gold-800: var(--gold-800);
+  --color-gold-900: var(--gold-900);
+  --color-gold-950: var(--gold-950);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-h1 {
+    @apply text-5xl font-bold leading-tight tracking-tighter;
+  }
+
+  .text-h2 {
+    @apply text-4xl font-bold leading-tight tracking-tighter;
+  }
+
+  .text-h3 {
+    @apply text-2xl font-semibold leading-snug;
+  }
+
+  .text-label-md {
+    @apply text-sm font-semibold leading-none;
+  }
+
+  .text-label-sm {
+    @apply text-xs font-semibold leading-none uppercase tracking-wider;
+  }
+
+  .text-body-lg {
+    @apply text-lg font-normal leading-relaxed;
+  }
+
+  .text-body-md {
+    @apply text-base font-normal leading-relaxed;
+  }
+
+  .text-body-sm {
+    @apply text-sm font-normal leading-relaxed;
+  }
+}
+
+@keyframes progress {
+  0%   { width: 0%;   margin-left: 0; }
+  50%  { width: 60%;  margin-left: 20%; }
+  100% { width: 0%;   margin-left: 100%; }
+}
+
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-hero-fade {
+  animation: heroFadeIn 0.6s ease-out;
+}
+
+/* ── react-phone-number-input overrides ───────────────────── */
+.phone-input-wrapper .PhoneInput {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Country flag + select container */
+.phone-input-wrapper .PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  background-color: #F7FCFF;
+  border-right: 1px solid #e5e7eb;
+  padding: 0 10px;
+  min-width: 64px;
+  gap: 4px;
+}
+
+/* Native <select> inside the country picker */
+.phone-input-wrapper .PhoneInputCountrySelect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.phone-input-wrapper .PhoneInputCountryIcon {
+  width: 22px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.phone-input-wrapper .PhoneInputCountrySelectArrow {
+  color: #6b7280;
+  font-size: 10px;
+}
